@@ -1,0 +1,26 @@
+# LintLang Dagger module
+
+This repository is the source for a standalone Dagger module that runs the
+published LintLang CLI. Keep the module independent of the LintLang product
+release cycle: its default runner stays pinned to released PyPI `0.9.0` until a
+reviewed update explicitly changes it.
+
+## Native verification
+
+- The required hosted check is `tests/consumer-smoke.sh` with Dagger CLI/engine
+  `v1.0.0-beta.31`. GitHub Actions installs that exact CLI through Dagger's
+  official GitHub Action.
+- The smoke test creates a clean Dagger consumer workspace, installs this local
+  module into it, then verifies an agent-instruction fixture passes and a bad
+  tool definition both reports H1.1 and fails the configured gate.
+- The module takes the consumer's `Directory` as an explicit argument, so
+  checks never assume that fixture files live in the module checkout.
+- This repository has no `.hermes/gate.toml`; do not run Hermes Gate. The
+  Dagger hosted check is the native project gate.
+
+## Product and catalog claims
+
+The module reports static LintLang findings. It does not evaluate runtime model
+behavior or establish production safety. Do not claim a Daggerverse placement,
+installation, or downstream adoption until the public catalog page and a cold
+install/run have both been read back.

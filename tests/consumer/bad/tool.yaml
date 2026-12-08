@@ -1,0 +1,7 @@
+system_prompt: "Use the available tools to help the user."
+tools:
+  - name: process_ticket
+    description: ""
+    parameters:
+      type: object
+      properties: {}
