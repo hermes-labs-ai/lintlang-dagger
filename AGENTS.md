@@ -1,4 +1,25 @@
+# Prompt v0.1 — 2026-12-08
+
 # LintLang Dagger module
+
+## Instruction priority
+
+1. Follow user and developer instructions, including their authorization limits.
+2. Follow this repository guidance and preserve the module's documented scope.
+3. Prefer small changes with direct verification.
+
+When instructions conflict, follow the earlier item.
+
+## Response format
+
+For implementation work, use this short format and cite evidence for review
+results:
+
+```text
+Change: [summary]
+Verification: [checks and results]
+Blocker: [none or remaining issue]
+```
 
 This repository is the source for a standalone Dagger module that runs the
 published LintLang CLI. Keep the module independent of the LintLang product
