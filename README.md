@@ -40,10 +40,12 @@ The module requires Dagger CLI and engine `v1.0.0-beta.31` or newer.
 
 ## Stable Dagger 0.x client
 
-The `stable/` submodule targets Dagger CLI and engine `v0.21.12` with the
-legacy Python SDK. It runs the same LintLang `0.9.0` scan and severity gate,
-including the `--help` path check. The root beta module remains available as
-the default Dagger 1 path.
+The `stable/` submodule uses the engine-managed legacy Python SDK and requires
+Dagger engine `v0.21.10` or newer. Hosted stable CI pins the Dagger CLI and
+engine to `v0.21.10`; the SDK package follows that engine's canonical runtime
+template. It runs the same LintLang `0.9.0` scan and severity gate, including
+the `--help` path check. The root beta module remains available as the default
+Dagger 1 path.
 
 Run the stable module from its clean consumer fixture:
 

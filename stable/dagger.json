@@ -1,6 +1,6 @@
 {
   "name": "lintlang",
-  "engineVersion": "v0.21.12",
+  "engineVersion": "v0.21.10",
   "sdk": {
     "source": "python"
   }
