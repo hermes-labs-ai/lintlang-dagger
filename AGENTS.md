@@ -30,8 +30,8 @@ reviewed update explicitly changes it.
 
 - The hosted beta regression is `tests/consumer-smoke.sh` with Dagger
   CLI/engine `v1.0.0-beta.31`. The stable-client check is
-  `stable/tests/consumer-smoke.sh` with the Dagger CLI/engine `v0.21.10` and
-  the stable package pins `dagger-io==0.21.10`. GitHub Actions installs both
+  `stable/tests/consumer-smoke.sh` with Dagger CLI/engine `v0.21.10`; the
+  legacy Python SDK is supplied by that engine. GitHub Actions installs both
   exact tested engine versions through Dagger's official action.
 - The smoke test creates a clean Dagger consumer workspace, installs this local
   module for branch and pull request checks, then verifies an agent-instruction
