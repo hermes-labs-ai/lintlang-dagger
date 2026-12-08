@@ -30,8 +30,11 @@ tests/consumer-smoke.sh
 
 The smoke test installs the local module into that workspace, checks a clean
 fixture with the `review` threshold, confirms the bad fixture reports H1.1, and
-then confirms the same bad fixture fails the `fail` gate. GitHub Actions runs it
-with Dagger's official action and the pinned Dagger engine.
+then confirms the same bad fixture fails the `fail` gate. It also checks that an
+option-looking path is treated as a path and fails instead of being parsed as a
+successful CLI help request. GitHub Actions runs it with Dagger's official
+action and the pinned Dagger engine. On a version tag, CI installs that public
+Git tag into the clean consumer before running the same checks.
 
 The module requires Dagger CLI and engine `v1.0.0-beta.31` or newer.
 

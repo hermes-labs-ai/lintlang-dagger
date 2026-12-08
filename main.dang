@@ -12,7 +12,7 @@ type Lintlang {
       .withExec(["python", "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir", `lintlang==${version}`])
       .withDirectory("/workspace", source)
       .withWorkdir("/workspace")
-      .withExec(["lintlang", "scan", path, "--format", "json"])
+      .withExec(["lintlang", "scan", "--format", "json", "--", path])
       .stdout
   }
 
@@ -23,7 +23,7 @@ type Lintlang {
       .withExec(["python", "-m", "pip", "install", "--disable-pip-version-check", "--no-cache-dir", `lintlang==${version}`])
       .withDirectory("/workspace", source)
       .withWorkdir("/workspace")
-      .withExec(["lintlang", "scan", path, "--format", "json", "--fail-on", failOn])
+      .withExec(["lintlang", "scan", "--format", "json", "--fail-on", failOn, "--", path])
       .stdout
   }
 }

@@ -11,8 +11,10 @@ reviewed update explicitly changes it.
   `v1.0.0-beta.31`. GitHub Actions installs that exact CLI through Dagger's
   official GitHub Action.
 - The smoke test creates a clean Dagger consumer workspace, installs this local
-  module into it, then verifies an agent-instruction fixture passes and a bad
-  tool definition both reports H1.1 and fails the configured gate.
+  module for branch and pull request checks, then verifies an agent-instruction
+  fixture passes and a bad tool definition reports H1.1 and fails the gate. It
+  also proves an option-looking path cannot be mistaken for a successful CLI
+  help request. On version tags, CI cold-installs the matching public Git tag.
 - The module takes the consumer's `Directory` as an explicit argument, so
   checks never assume that fixture files live in the module checkout.
 - This repository has no `.hermes/gate.toml`; do not run Hermes Gate. The
