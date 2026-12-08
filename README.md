@@ -38,6 +38,26 @@ Git tag into the clean consumer before running the same checks.
 
 The module requires Dagger CLI and engine `v1.0.0-beta.31` or newer.
 
+## Stable Dagger 0.x client
+
+The `stable/` submodule targets Dagger CLI and engine `v0.21.12` with the
+legacy Python SDK. It runs the same LintLang `0.9.0` scan and severity gate,
+including the `--help` path check. The root beta module remains available as
+the default Dagger 1 path.
+
+Run the stable module from its clean consumer fixture:
+
+```sh
+cd stable/tests/consumer
+dagger -m ../../ call gate --source=clean --path=AGENTS.md --fail-on=review
+```
+
+After a separate stable subpath release, a consumer can call the remote module
+using `dagger -m github.com/hermes-labs-ai/lintlang-dagger/stable@<version>`.
+The `stable/v*` tag workflow cold-calls the exact remote tag and verifies the
+clean pass, H1.1 failure, gate exit, and option-looking path failure. The beta
+module's existing hosted regression remains a separate CI job.
+
 ## Scope
 
 LintLang reports static findings in recognized content. A clean report does not

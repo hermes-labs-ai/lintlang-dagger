@@ -28,14 +28,18 @@ reviewed update explicitly changes it.
 
 ## Native verification
 
-- The required hosted check is `tests/consumer-smoke.sh` with Dagger CLI/engine
-  `v1.0.0-beta.31`. GitHub Actions installs that exact CLI through Dagger's
-  official GitHub Action.
+- The hosted beta regression is `tests/consumer-smoke.sh` with Dagger
+  CLI/engine `v1.0.0-beta.31`. The stable-client check is
+  `stable/tests/consumer-smoke.sh` with Dagger CLI/engine `v0.21.12`. GitHub
+  Actions installs both exact versions through Dagger's official action.
 - The smoke test creates a clean Dagger consumer workspace, installs this local
   module for branch and pull request checks, then verifies an agent-instruction
   fixture passes and a bad tool definition reports H1.1 and fails the gate. It
   also proves an option-looking path cannot be mistaken for a successful CLI
   help request. On version tags, CI cold-installs the matching public Git tag.
+- The stable smoke test calls the separate `stable/` Python SDK module from a
+  clean consumer directory. On `stable/v*` tags, it cold-calls the matching
+  public subpath version; branch and pull request checks use local source.
 - The module takes the consumer's `Directory` as an explicit argument, so
   checks never assume that fixture files live in the module checkout.
 - This repository has no `.hermes/gate.toml`; do not run Hermes Gate. The
