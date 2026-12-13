@@ -23,7 +23,7 @@ Blocker: [none or remaining issue]
 
 This repository is the source for a standalone Dagger module that runs the
 published LintLang CLI. Keep the module independent of the LintLang product
-release cycle: its default runner stays pinned to released PyPI `0.9.0` until a
+release cycle: its default runner stays pinned to released PyPI `0.10.0` until a
 reviewed update explicitly changes it.
 
 ## Native verification
@@ -37,7 +37,8 @@ reviewed update explicitly changes it.
   module for branch and pull request checks, then verifies an agent-instruction
   fixture passes and a bad tool definition reports H1.1 and fails the gate. It
   also proves an option-looking path cannot be mistaken for a successful CLI
-  help request. On version tags, CI cold-installs the matching public Git tag.
+  help request. Both clients must reject a non-UTF-8 Python file alongside
+  clean instructions. On version tags, CI cold-installs the matching public Git tag.
 - The stable smoke test calls the separate `stable/` Python SDK module from a
   clean consumer directory. On `stable/v*` tags, it cold-calls the matching
   public subpath version; branch and pull request checks use local source.
