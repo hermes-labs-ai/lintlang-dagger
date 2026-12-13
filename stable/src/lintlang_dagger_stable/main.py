@@ -13,7 +13,7 @@ class Lintlang:
         self,
         source: dagger.Directory,
         path: str = "AGENTS.md",
-        version: str = "0.9.0",
+        version: str = "0.10.0",
     ) -> str:
         """Return a JSON report for one path in the supplied source directory."""
         return await (
@@ -42,7 +42,7 @@ class Lintlang:
         source: dagger.Directory,
         path: str = "AGENTS.md",
         fail_on: str = "fail",
-        version: str = "0.9.0",
+        version: str = "0.10.0",
     ) -> str:
         """Return the report and fail the call at the selected severity threshold."""
         return await (
