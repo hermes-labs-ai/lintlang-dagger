@@ -26,8 +26,9 @@ gates MEDIUM findings. The `gate` function also accepts `--version`.
 
 Both modules now require UTF-8 Python input with an optional leading BOM by
 default. A directory containing valid instructions and a non-UTF-8 Python
-file could previously pass with that file skipped. Both `scan` and `gate` now
-fail the Dagger call on this input error, regardless of the severity threshold.
+file could previously pass with that file skipped. For mixed input, `scan` now returns both the
+valid report and an `ERROR` record with an `input_error` description. The
+`gate` call fails on this input error even at the `fail` threshold.
 Convert the file to UTF-8 and update any encoding declaration before retrying.
 For a temporary comparison with the earlier scanner, pass `--version=0.9.0`.
 
