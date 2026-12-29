@@ -7,7 +7,12 @@ consumer repositories.
 
 ## Run a scan
 
-Initialize a Dagger workspace, then install the released module:
+These commands require Dagger CLI and engine `v1.0.0-beta.31` or newer.
+For Dagger `v0.21.10`, use the [stable module](#stable-dagger-0x-client).
+
+Start in a project containing `AGENTS.md`. Setup needs a working container
+backend and network access to fetch the module and Python image, then
+install LintLang from PyPI. Skip `dagger init` in an existing workspace.
 
 ```sh
 dagger init
@@ -15,9 +20,11 @@ dagger install github.com/hermes-labs-ai/lintlang-dagger@v0.2.0
 dagger api call lintlang scan --source=. --path=AGENTS.md
 ```
 
-The `scan` function returns LintLang's JSON report. It defaults to released
-LintLang `0.10.0` from PyPI; set `--version` to select another released version.
-The scan itself runs offline after the container installs the CLI.
+`scan` runs offline and returns a JSON report. The
+[Hermes Labs guide to LintLang reports](https://lintlang.ai/docs/outputs#understand-the-result)
+explains each verdict, including `SKIPPED` and `ERROR`. The module defaults
+to LintLang `0.10.0`. Set `--version` to select another released version.
+
 Use `dagger api call lintlang gate --source=. --path=AGENTS.md --fail-on=fail`
 to fail the Dagger call on CRITICAL or HIGH findings; `--fail-on=review` also
 gates MEDIUM findings. The `gate` function also accepts `--version`.
@@ -48,8 +55,6 @@ successful CLI help request. GitHub Actions runs it with Dagger's official
 action and the pinned Dagger engine. On a version tag, CI installs that public
 Git tag into the clean consumer before running the same checks.
 
-The module requires Dagger CLI and engine `v1.0.0-beta.31` or newer.
-
 ## Stable Dagger 0.x client
 
 The `stable/` submodule uses the engine-managed legacy Python SDK and requires
@@ -59,17 +64,18 @@ template. It runs the same LintLang `0.10.0` scan and severity gate, including
 the `--help` path check. The root beta module remains available as the default
 Dagger 1 path.
 
-Run the stable module from its clean consumer fixture:
+From your own project containing `AGENTS.md`, run the released stable gate.
+It uses the same container and network prerequisites as the beta module.
+
+```sh
+dagger -m github.com/hermes-labs-ai/lintlang-dagger/stable@v0.2.0 call gate --source=. --path=AGENTS.md
+```
+
+To test a local checkout of this module, run the clean consumer fixture.
 
 ```sh
 cd stable/tests/consumer
 dagger -m ../../ call gate --source=clean --path=AGENTS.md --fail-on=review
-```
-
-To call the released stable module from your own project, run
-
-```sh
-dagger -m github.com/hermes-labs-ai/lintlang-dagger/stable@v0.2.0 call gate --source=. --path=AGENTS.md
 ```
 
 The `stable/v*` tag workflow cold-calls the exact remote tag and verifies the
