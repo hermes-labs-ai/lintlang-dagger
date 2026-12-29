@@ -20,7 +20,8 @@ dagger install github.com/hermes-labs-ai/lintlang-dagger@v0.2.0
 dagger api call lintlang scan --source=. --path=AGENTS.md
 ```
 
-`scan` runs offline and returns a JSON report. The
+Both `scan` and `gate` install LintLang in the container before running it.
+Once installed, LintLang analyzes files offline. `scan` returns a JSON report. The
 [Hermes Labs guide to LintLang reports](https://lintlang.ai/docs/outputs#understand-the-result)
 explains each verdict, including `SKIPPED` and `ERROR`. The module defaults
 to LintLang `0.10.0`. Set `--version` to select another released version.
